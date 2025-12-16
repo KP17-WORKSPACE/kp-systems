@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KP Systems - Enterprise IT Solutions & Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: #ffffff;
+            color: #1e293b;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+        }
+
+        .logo {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #0066b3;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #0066b3 0%, #004d8a 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 179, 0.3);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            padding: 5rem 3rem;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #0066b3;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #475569;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0066b3 0%, #004d8a 100%);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 102, 179, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0066b3;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+            border: 2px solid #0066b3;
+        }
+
+        .btn-secondary:hover {
+            background: #0066b3;
+            color: white;
+        }
+
+        .stats {
+            background: white;
+            padding: 3rem 3rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0066b3 0%, #ff6b35 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat p {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .services {
+            background: #f8fafc;
+            padding: 5rem 3rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #0066b3;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 102, 179, 0.15);
+            border-color: #0066b3;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0066b3 0%, #ff6b35 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #0066b3;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: #64748b;
+        }
+
+        .service-card ul li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: 700;
+        }
+
+        .why-us {
+            background: white;
+            padding: 5rem 3rem;
+        }
+
+        .why-us-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .why-card {
+            padding: 2rem;
+            border-left: 4px solid #0066b3;
+            background: #f8fafc;
+        }
+
+        .why-card h3 {
+            font-size: 1.5rem;
+            color: #0066b3;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .why-card p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #0066b3 0%, #004d8a 100%);
+            padding: 5rem 3rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b35;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .stats-container,
+            .services-grid,
+            .why-us-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80'%3E%3Ctext x='10' y='50' font-family='Arial' font-size='36' font-weight='bold' fill='%230066b3'%3EKP%3C/text%3E%3Ctext x='80' y='50' font-family='Arial' font-size='36' font-weight='normal' fill='%23ff6b35'%3ESystems%3C/text%3E%3C/svg%3E" alt="KP Systems" class="logo">
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn-contact">Get a Quote</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Enterprise IT Solutions That Drive Success</h1>
+            <p>Empowering businesses with cutting-edge technology services, innovative software solutions, and reliable IT infrastructure management for over 15 years.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Schedule Consultation</a>
+                <a href="#services" class="btn-secondary">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat">
+                <h3>500+</h3>
+                <p>Enterprise Clients</p>
+            </div>
+            <div class="stat">
+                <h3>99.9%</h3>
+                <p>Uptime Guarantee</p>
+            </div>
+            <div class="stat">
+                <h3>24/7</h3>
+                <p>Support Available</p>
+            </div>
+            <div class="stat">
+                <h3>15+</h3>
+                <p>Years of Excellence</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="section-header">
+            <h2>Comprehensive IT Services</h2>
+            <p>From infrastructure to innovation, we deliver complete technology solutions tailored to your business needs.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Cloud Solutions</h3>
+                <p>Transform your business with scalable cloud infrastructure and seamless migration services.</p>
+                <ul>
+                    <li>Cloud Migration & Integration</li>
+                    <li>AWS, Azure, Google Cloud</li>
+                    <li>Hybrid Cloud Architecture</li>
+                    <li>Cloud Security & Compliance</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔒</div>
+                <h3>Cybersecurity</h3>
+                <p>Protect your digital assets with enterprise-grade security solutions and threat management.</p>
+                <ul>
+                    <li>Network Security</li>
+                    <li>Threat Detection & Response</li>
+                    <li>Compliance Management</li>
+                    <li>Security Audits & Testing</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>IT Infrastructure</h3>
+                <p>Build and maintain robust IT infrastructure that scales with your business growth.</p>
+                <ul>
+                    <li>Network Design & Implementation</li>
+                    <li>Server Management</li>
+                    <li>Data Center Solutions</li>
+                    <li>Disaster Recovery Planning</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Software Development</h3>
+                <p>Custom software solutions designed to streamline operations and drive innovation.</p>
+                <ul>
+                    <li>Enterprise Application Development</li>
+                    <li>Mobile App Development</li>
+                    <li>API Integration</li>
+                    <li>Legacy System Modernization</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Data Analytics</h3>
+                <p>Unlock insights from your data with advanced analytics and business intelligence.</p>
+                <ul>
+                    <li>Big Data Solutions</li>
+                    <li>Business Intelligence</li>
+                    <li>Predictive Analytics</li>
+                    <li>Data Visualization</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+                <h3>Managed IT Services</h3>
+                <p>Focus on your core business while we handle all your IT operations and support.</p>
+                <ul>
+                    <li>24/7 Monitoring & Support</li>
+                    <li>Help Desk Services</li>
+                    <li>System Maintenance</li>
+                    <li>IT Consulting</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="why-us">
+        <div class="section-header">
+            <h2>Why Choose KP Systems?</h2>
+            <p>We're not just an IT provider – we're your technology partner committed to your success.</p>
+        </div>
+        <div class="why-us-grid">
+            <div class="why-card">
+                <h3>Proven Expertise</h3>
+                <p>Our team of certified professionals brings decades of combined experience in enterprise IT solutions. We've successfully delivered complex projects across multiple industries, earning the trust of Fortune 500 companies and growing businesses alike.</p>
+            </div>
+            <div class="why-card">
+                <h3>Customer-Centric Approach</h3>
+                <p>Your success is our priority. We take time to understand your unique challenges and goals, delivering customized solutions that align perfectly with your business objectives. Our dedicated account managers ensure seamless communication and support.</p>
+            </div>
+            <div class="why-card">
+                <h3>Cutting-Edge Technology</h3>
+                <p>Stay ahead of the curve with our innovative solutions powered by the latest technologies. From AI and machine learning to blockchain and IoT, we help you leverage emerging technologies to gain a competitive advantage.</p>
+            </div>
+            <div class="why-card">
+                <h3>Reliable Support</h3>
+                <p>Our commitment doesn't end at deployment. With 24/7 support, proactive monitoring, and rapid response times, we ensure your systems run smoothly around the clock. Our 99.9% uptime guarantee means your business never stops.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to Transform Your IT Infrastructure?</h2>
+        <p>Let's discuss how KP Systems can help drive your digital transformation journey.</p>
+        <a href="#contact" class="btn-primary" style="background: white; color: #0066b3;">Contact Us Today</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About KP Systems</h4>
+                <p>Leading provider of enterprise IT solutions, helping businesses innovate and grow through cutting-edge technology services and expert consultation.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <a href="#services">Cloud Solutions</a>
+                <a href="#services">Cybersecurity</a>
+                <a href="#services">IT Infrastructure</a>
+                <a href="#services">Software Development</a>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="#about">About Us</a>
+                <a href="#careers">Careers</a>
+                <a href="#partners">Partners</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@kpsystems.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Hours: 24/7 Support</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 KP Systems. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+</body>
+</html>

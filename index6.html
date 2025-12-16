@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KP Systems - Digital Systems for Government & Enterprise</title>
+    <meta name="description" content="KP Systems delivers scalable, secure, and compliant technology solutions for government organizations, enterprises, and institutions across India.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2F87B6;
+            --primary-orange: #EF7336;
+            --accent-red: #9D3227;
+            --dark-navy: #1B3664;
+            --white: #ffffff;
+            --light-grey: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-medium: #4a4a4a;
+            --text-light: #6a6a6a;
+            --border-grey: #e5e7eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-grey);
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-container img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-orange);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            padding: 0.65rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-red));
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(239, 115, 54, 0.3);
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 115, 54, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 8rem 3rem 7rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, var(--white) 50%, #fff5f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(239, 115, 54, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, rgba(239, 115, 54, 0.1), rgba(157, 50, 39, 0.1));
+            border: 1px solid rgba(239, 115, 54, 0.3);
+            border-radius: 50px;
+            color: var(--primary-orange);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-medium);
+            max-width: 850px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-primary {
+            padding: 1.1rem 2.75rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-red));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 16px rgba(239, 115, 54, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 24px rgba(239, 115, 54, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 1.1rem 2.75rem;
+            background: var(--white);
+            color: var(--primary-blue);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 2px solid var(--primary-blue);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 24px rgba(47, 135, 182, 0.3);
+        }
+
+        .trust-bar {
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-grey);
+        }
+
+        .trust-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trust-logos {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .trust-item {
+            color: var(--text-medium);
+            font-weight: 600;
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        /* Sections */
+        section {
+            padding: 7rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4.5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            padding: 0.4rem 1rem;
+            background: rgba(239, 115, 54, 0.1);
+            border-radius: 50px;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.15rem;
+            color: var(--text-medium);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.75rem;
+            color: var(--dark-navy);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1.15rem;
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.75rem;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border-grey);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary-orange);
+            box-shadow: 0 8px 24px rgba(239, 115, 54, 0.12);
+            transform: translateX(8px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-red));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(239, 115, 54, 0.3);
+        }
+
+        .feature-text h3 {
+            font-size: 1.2rem;
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .feature-text p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-grey);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, var(--primary-orange), var(--accent-red));
+            transition: height 0.3s;
+        }
+
+        .solution-card:hover {
+            border-color: var(--primary-orange);
+            box-shadow: 0 12px 40px rgba(239, 115, 54, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .solution-card:hover::before {
+            height: 100%;
+        }
+
+        .solution-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(239, 115, 54, 0.1), rgba(157, 50, 39, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1.6rem;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .solution-card p {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* Government Section */
+        .government-section {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, #2a4a7c 100%);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 6rem 4rem;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .government-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(239, 115, 54, 0.15), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .government-section .section-label {
+            background: rgba(239, 115, 54, 0.2);
+            color: var(--primary-orange);
+        }
+
+        .government-section .section-title {
+            color: var(--white);
+        }
+
+        .government-section .section-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .government-capabilities {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 3.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .capability-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .capability-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary-orange);
+            transform: translateY(-6px);
+        }
+
+        .capability-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-red));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .capability-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .capability-item p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #fff5f0 0%, var(--white) 100%);
+            padding: 5rem 3rem;
+            margin: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        /* Why KP Section */
+        .why-kp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .why-item {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-grey);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .why-item:hover {
+            border-color: var(--primary-orange);
+            box-shadow: 0 12px 40px rgba(239, 115, 54, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .why-number {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-red));
+            color: var(--white);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 16px rgba(239, 115, 54, 0.3);
+        }
+
+        .why-item h3 {
+            font-size: 1.4rem;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .why-item p {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* Engagement Section */
+        .engagement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .engagement-card {
+            background: linear-gradient(135deg, var(--white), #f8f9fa);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-grey);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .engagement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-orange));
+        }
+
+        .engagement-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(47, 135, 182, 0.15);
+            border-color: var(--primary-blue);
+        }
+
+        .engagement-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 16px rgba(47, 135, 182, 0.3);
+        }
+
+        .engagement-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .engagement-card p {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--dark-navy), #2a4a7c);
+            padding: 7rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(47, 135, 182, 0.2), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(239, 115, 54, 0.2), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-content h2 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .btn-contact {
+            padding: 1.25rem 3rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-red));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 6px 24px rgba(239, 115, 54, 0.4);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(239, 115, 54, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f1419;
+            color: var(--white);
+            padding: 5rem 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-brand img {
+            height: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-bottom {
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .solutions-grid,
+            .government-capabilities,
+            .why-kp-grid,
+            .engagement-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content,
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+
+            nav {
+                padding: 1.25rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-cta a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .government-section {
+                padding: 3rem 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="logo.png" alt="KP Systems">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#government">Government</a></li>
+                <li><a href="#why">Why KP</a></li>
+                <li><a href="#engagement">Engagement</a></li>
+            </ul>
+            <button class="cta-nav" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🇮🇳 Trusted Digital Transformation Partner</div>
+            <h1>Building <span class="highlight">Digital Systems</span> for Institutions, Enterprises, and Government</h1>
+            <p>KP Systems delivers scalable, secure, and compliant technology solutions designed for long-term operational excellence across India.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn-primary">Discuss Your Requirement</a>
+                <a href="#about" class="btn-secondary">Partner With KP Systems</a>
+            </div>
+            <div class="trust-bar">
+                <div class="trust-text">Serving Leading Organizations Across India</div>
+                <div class="trust-logos">
+                    <div class="trust-item">Government Bodies</div>
+                    <div class="trust-item">Enterprises</div>
+                    <div class="trust-item">MSMEs</div>
+                    <div class="trust-item">Institutions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>A Trusted Technology Partner Built on Reliability</h2>
+                <p>KP Systems operates as a solution partner for organizations that require structured, process-driven execution. We understand institutional workflows, compliance frameworks, and the operational discipline necessary for government and enterprise projects.</p>
+                <p>Our approach is rooted in reliability, clear communication, and accountability. We build systems that serve organizations for years, not months.</p>
+            </div>
+            <div class="about-features">
+                <div class="feature-item">
+                    <div class="feature-icon">01</div>
+                    <div class="feature-text">
+                        <h3>Structured Execution</h3>
+                        <p>Process-driven project delivery with clear milestones, documentation, and reporting throughout the lifecycle.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">02</div>
+                    <div class="feature-text">
+                        <h3>Enterprise & Government Ready</h3>
+                        <p>Experience with compliance requirements, tender processes, and institutional procurement standards.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">03</div>
+                    <div class="feature-text">
+                        <h3>Long-Term Partnership</h3>
+                        <p>Ongoing support, maintenance, and enhancement capabilities designed for sustained operational success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Enterprise Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Government Projects</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99%</div>
+                <div class="stat-label">Client Retention</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="solutions">
+        <div class="section-header">
+            <div class="section-label">What We Deliver</div>
+            <h2 class="section-title">Technology Solutions at Scale</h2>
+            <p class="section-description">We design and deploy systems that enable operational efficiency, data integrity, and secure access across distributed teams and stakeholders.</p>
+        </div>
+        <div class="solutions-grid">
+            <div class="solution-card">
+                <div class="solution-icon">🏛️</div>
+                <h3>Digital Platforms & Systems</h3>
+                <p>Custom-built platforms for organizational workflows, citizen services, internal operations, and stakeholder coordination. Designed for security, scalability, and accessibility.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">📱</div>
+                <h3>Enterprise & Mobile Solutions</h3>
+                <p>Integrated applications for field operations, decision support, reporting dashboards, and real-time coordination across web and mobile environments.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">⚙️</div>
+                <h3>Automation & Process Digitization</h3>
+                <p>Workflow automation, document management, approval systems, and digitization of manual processes to reduce friction and improve transparency.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">🔒</div>
+                <h3>Secure & Scalable Architecture</h3>
+                <p>Infrastructure planning, cloud deployment, data protection, role-based access control, and compliance-aligned system architecture.</p>
+            </div>
+        </div>
+    </section>
+
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 3rem;">
+        <div class="government-section" id="government">
+            <div class="section-header">
+                <div class="section-label">Government & Public Sector</div>
+                <h2 class="section-title">GeM & Institutional Procurement Capability</h2>
+                <p class="section-description">KP Systems has established experience in executing government IT projects through GeM and institutional procurement processes. We understand documentation requirements, compliance standards, and the execution discipline necessary for public sector engagements.</p>
+            </div>
+            <div class="government-capabilities">
+                <div class="capability-item">
+                    <div class="capability-icon">📋</div>
+                    <h4>GeM Tender Experience</h4>
+                    <p>Active participation in Government e-Marketplace tenders with a track record of compliant proposal submission and project delivery.</p>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">📊</div>
+                    <h4>Structured Execution Lifecycle</h4>
+                    <p>Clear project plans, milestone-based reporting, quality assurance protocols, and timely delivery aligned with government requirements.</p>
+                </div>
+                <div class="capability-item">
+                    <div class="capability-icon">✓</div>
+                    <h4>Compliance-Ready Documentation</h4>
+                    <p>Comprehensive technical documentation, security certifications, and audit-ready project records throughout the engagement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="why">
+        <div class="section-header">
+            <div class="section-label">Why KP Systems</div>
+            <h2 class="section-title">Built on Principles That Matter</h2>
+        </div>
+        <div class="why-kp-grid">
+            <div class="why-item">
+                <div class="why-number">1</div>
+                <h3>Reliability</h3>
+                <p>Consistent execution, on-time delivery, and predictable outcomes. Organizations depend on systems that work without surprises.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">2</div>
+                <h3>Process Discipline</h3>
+                <p>Documented workflows, version control, change management, and structured communication at every stage of engagement.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">3</div>
+                <h3>Security-First Mindset</h3>
+                <p>Data protection, secure authentication, role-based access, and compliance with applicable standards from day one.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">4</div>
+                <h3>Scalability</h3>
+                <p>Systems designed to grow with organizational needs. Architecture that supports increasing users, data, and functionality over time.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">5</div>
+                <h3>Long-Term Partnership</h3>
+                <p>We remain engaged beyond deployment. Maintenance, enhancements, and support are integral to our engagement model.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">6</div>
+                <h3>Clear Accountability</h3>
+                <p>Direct communication, transparent progress tracking, and ownership of outcomes throughout the project lifecycle.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="engagement">
+        <div class="section-header">
+            <div class="section-label">Engagement Model</div>
+            <h2 class="section-title">How We Work With Organizations</h2>
+        </div>
+        <div class="engagement-grid">
+            <div class="engagement-card">
+                <div class="engagement-icon">🎯</div>
+                <h3>Project-Based Execution</h3>
+                <p>Defined scope, timeline, and deliverables. Suitable for system development, platform deployment, or specific digital transformation initiatives.</p>
+            </div>
+            <div class="engagement-card">
+                <div class="engagement-icon">🤝</div>
+                <h3>Long-Term Technology Partnership</h3>
+                <p>Ongoing collaboration for continuous enhancement, operational support, and evolving technology needs.</p>
+            </div>
+            <div class="engagement-card">
+                <div class="engagement-icon">🏛️</div>
+                <h3>Government & Institutional Contracts</h3>
+                <p>GeM tenders, institutional procurement, and public sector projects with full compliance and structured execution protocols.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-content">
+            <h2>Let's Discuss Your Requirement</h2>
+            <p>Tell us about your technology objectives. Our team will evaluate your needs and respond with a structured approach that aligns with your organizational goals.</p>
+            <a href="mailto:contact@kpsystems.in" class="btn-contact">Initiate Conversation</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="https://i.imgur.com/8YqP8yS.png" alt="KP Systems">
+                    <p class="footer-description">A technology solutions and digital transformation company serving government organizations, enterprises, and institutions across India.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Solutions</h4>
+                    <ul class="footer-links">
+                        <li><a href="#solutions">Digital Platforms</a></li>
+                        <li><a href="#solutions">Enterprise Solutions</a></li>
+                        <li><a href="#solutions">Automation</a></li>
+                        <li><a href="#solutions">Architecture</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#government">Government Projects</a></li>
+                        <li><a href="#why">Why Choose Us</a></li>
+                        <li><a href="#engagement">Engagement Model</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@kpsystems.in">Email Us</a></li>
+                        <li><a href="#contact">Get Started</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 KP Systems. Operating across India with a commitment to reliability, compliance, and operational excellence.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

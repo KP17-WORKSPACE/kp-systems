@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KP Systems | Software & Technology Solutions</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --kp-blue: #0B3C88;
+      --kp-blue-light: #1E90FF;
+      --kp-orange: #F59E0B;
+      --kp-gold: #FBBF24;
+      --kp-dark: #020617;
+      --kp-white: #FFFFFF;
+      --kp-gray: #F5F7FA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--kp-white);
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--kp-white);
+      border-bottom: 1px solid #e5e7eb;
+      padding: 18px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--kp-blue);
+    }
+
+    .logo span { color: var(--kp-orange); }
+
+    nav a {
+      margin-left: 28px;
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: var(--kp-blue); }
+
+    .hero {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #ffffff, #f7faff);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: var(--kp-blue);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--kp-orange); }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 640px;
+      color: #4b5563;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--kp-blue), var(--kp-blue-light));
+      color: white;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn.alt {
+      background: linear-gradient(135deg, var(--kp-orange), var(--kp-gold));
+      margin-left: 12px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    section h2 {
+      font-size: 36px;
+      text-align: center;
+      color: var(--kp-blue);
+      margin-bottom: 16px;
+    }
+
+    section p.subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+      color: #6b7280;
+      margin-bottom: 60px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--kp-white);
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 32px;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      color: var(--kp-blue);
+      margin-bottom: 12px;
+    }
+
+    .card p { color: #4b5563; }
+
+    .trust {
+      background: var(--kp-gray);
+      text-align: center;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .trust-box {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      border: 1px solid #e5e7eb;
+    }
+
+    footer {
+      background: var(--kp-dark);
+      color: #cbd5f5;
+      padding: 60px 0 30px;
+    }
+
+    footer h4 { color: white; margin-bottom: 12px; }
+
+    footer a { color: #9ca3af; text-decoration: none; display: block; margin-bottom: 8px; }
+
+    footer a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      margin-top: 40px;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">KP <span>Systems</span></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Enterprise Software & <span>Technology Solutions</span></h1>
+    <p>
+      KP Systems delivers reliable, scalable and secure software solutions that help
+      businesses grow, automate operations, and stay ahead in the digital era.
+    </p>
+    <a href="#contact" class="btn">Get Started</a>
+    <a href="#services" class="btn alt">Our Services</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2>Our Services</h2>
+    <p class="subtitle">We provide end-to-end technology services built for performance, security and growth.</p>
+
+    <div class="services">
+      <div class="card">
+        <h3>Custom Software Development</h3>
+        <p>Tailored enterprise applications built with modern, scalable technologies.</p>
+      </div>
+      <div class="card">
+        <h3>Web & Mobile Applications</h3>
+        <p>High-performance web platforms and mobile apps with exceptional UX.</p>
+      </div>
+      <div class="card">
+        <h3>ERP & Business Automation</h3>
+        <p>Streamline operations with secure ERP, CRM and workflow automation systems.</p>
+      </div>
+      <div class="card">
+        <h3>Cloud & DevOps</h3>
+        <p>Cloud migration, CI/CD pipelines and infrastructure optimization.</p>
+      </div>
+      <div class="card">
+        <h3>API & System Integration</h3>
+        <p>Seamless integration between internal systems and third-party services.</p>
+      </div>
+      <div class="card">
+        <h3>IT Consulting & Support</h3>
+        <p>Technology consulting, system audits and long-term technical support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="about">
+  <div class="container">
+    <h2>Why KP Systems</h2>
+    <p class="subtitle">Trusted by businesses for reliability, transparency and long-term partnerships.</p>
+
+    <div class="trust-grid">
+      <div class="trust-box">✔ Enterprise-grade security standards</div>
+      <div class="trust-box">✔ Experienced software architects</div>
+      <div class="trust-box">✔ Transparent pricing & delivery</div>
+      <div class="trust-box">✔ Long-term maintenance & support</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="services">
+      <div>
+        <h4>KP Systems</h4>
+        <p>Software & Technology Solutions</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#">Software Development</a>
+        <a href="#">Web & Mobile Apps</a>
+        <a href="#">ERP Solutions</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@kpsystems.in">info@kpsystems.in</a>
+        <a href="#">+91-XXXXXXXXXX</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 KP Systems. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
