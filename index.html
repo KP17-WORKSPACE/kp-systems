@@ -34,6 +34,20 @@
             --text-medium: #4a4a4a;
             --text-light: #6a6a6a;
             --border-grey: #e5e7eb;
+
+            /* Typography scale & spacing (compact enterprise defaults) */
+            --font-size-base: 15px; /* body */
+            --line-height-base: 1.45;
+            --h1: 2.25rem; /* ~36px */
+            --h2: 1.75rem; /* ~28px */
+            --h3: 1.25rem; /* ~20px */
+            --h4: 1.05rem; /* ~17px */
+            --h5: 0.95rem; /* ~15px */
+            --h6: 0.85rem; /* ~13.6px */
+
+            --section-pad-lg: 80px;
+            --section-pad-md: 60px;
+            --section-pad-sm: 40px;
         }
 
         * {
@@ -46,8 +60,40 @@
             font-family: 'Inter', sans-serif;
             color: var(--text-dark);
             overflow-x: hidden;
-            line-height: 1.6;
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-base);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
+
+        /* Lists & textual elements */
+        ul, ol { margin: 0 0 1rem 1.25rem; padding: 0; }
+        ul li, ol li { font-size: 0.95rem; color: var(--text-medium); margin-bottom: 6px; }
+        strong, b { font-weight: 600; }
+
+        /* Headings: compact, consistent scale */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-navy);
+            margin-top: 0;
+            margin-bottom: 0.6rem;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+
+        h1 { font-size: var(--h1); }
+        h2 { font-size: var(--h2); }
+        h3 { font-size: var(--h3); }
+        h4 { font-size: var(--h4); }
+        h5 { font-size: var(--h5); }
+        h6 { font-size: var(--h6); }
+
+        p { font-size: 0.95rem; color: var(--text-medium); margin-bottom: 0.9rem; }
+        small { font-size: 0.82rem; color: var(--text-light); }
+        a { text-decoration: none; }
+        .section-header { margin-bottom: 24px; }
 
         /* Navbar Styles */
         .navbar {
@@ -69,9 +115,20 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            padding-top: 0.85rem;
-            padding-bottom: 0.85rem;
-            transition: padding 0.3s ease;
+            padding-top: 0.6rem;
+            padding-bottom: 0.6rem;
+            transition: padding 0.22s ease;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.45rem 0.85rem !important;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 6px;
+            position: relative;
+            letter-spacing: 0.01em;
         }
 
         .navbar.scrolled .container {
@@ -80,13 +137,15 @@
         }
 
         .navbar-brand {
-            font-size: 1.35rem;
+            font-size: 1.15rem;
             font-weight: 700;
             color: var(--dark-navy) !important;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.22s ease;
             padding: 0;
-            margin-right: 48px;
+            margin-right: 32px;
         }
+
+        .nav-link { line-height: 1.2; }
 
         .navbar-brand:hover {
             opacity: 0.85;
@@ -98,12 +157,12 @@
         }
 
         .logo-upload-wrapper img {
-            max-width: 160px;
-            max-height: 48px;
+            max-width: 140px;
+            max-height: 44px;
             width: auto;
             height: auto;
             object-fit: contain;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.22s ease;
         }
 
         .logo-upload-wrapper img:hover {
@@ -122,10 +181,10 @@
 
         .nav-link {
             color: var(--text-dark) !important;
-            font-size: 0.9rem;
-            font-weight: 500;
-            padding: 0.6rem 1rem !important;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.45rem 0.85rem !important;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             border-radius: 6px;
             position: relative;
             letter-spacing: 0.01em;
@@ -243,10 +302,10 @@
 
         .dropdown-item {
             color: var(--text-dark);
-            font-size: 0.875rem;
+            font-size: 0.9rem;
             font-weight: 500;
-            padding: 0.6rem 1.25rem;
-            transition: all 0.2s ease;
+            padding: 0.5rem 1rem;
+            transition: all 0.18s ease;
             border-left: 3px solid transparent;
         }
 
@@ -343,13 +402,13 @@
 
             /* Make each nav-link a flex row so label and caret align nicely */
             .nav-link {
-                padding: 0.5rem 0.5rem !important;
+                padding: 0.45rem 0.45rem !important;
                 border-radius: 0;
                 width: 100%;
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                font-size: 0.92rem;
+                font-size: 0.9rem;
             }
 
             .nav-link::after {
@@ -444,7 +503,7 @@
             position: relative;
             background: var(--white);
             overflow: hidden;
-            padding: 100px 0 60px;
+            padding: var(--section-pad-md) 0 40px;
         }
 
         .hero-section::before {
@@ -499,13 +558,13 @@
 
         .hero-title {
             font-family: 'Poppins', sans-serif;
-            font-size: clamp(1.85rem, 4.5vw, 3.25rem);
+            font-size: var(--h1);
             font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 18px;
+            line-height: 1.12;
+            margin-bottom: 12px;
             color: var(--dark-navy);
             letter-spacing: -0.02em;
-            animation: slideInUp 0.6s ease-out 0.1s both;
+            animation: slideInUp 0.48s ease-out 0.1s both;
         }
 
         @keyframes slideInUp {
@@ -539,22 +598,22 @@
 
         .hero-cta {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 40px;
-            animation: slideInUp 0.6s ease-out 0.3s both;
+            margin-bottom: 24px;
+            animation: slideInUp 0.48s ease-out 0.3s both;
         }
 
         .btn-primary-custom {
             background: var(--primary-blue);
             color: var(--white);
-            padding: 13px 30px;
+            padding: 10px 20px;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             border: none;
-            box-shadow: 0 4px 14px rgba(47, 135, 182, 0.25);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(47, 135, 182, 0.18);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -571,12 +630,12 @@
         .btn-secondary-custom {
             background: transparent;
             color: var(--text-dark);
-            padding: 13px 30px;
+            padding: 10px 20px;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             border: 2px solid var(--border-grey);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -670,7 +729,7 @@
         .main-hero-graphic {
             width: 100%;
             aspect-ratio: 1;
-            max-width: 480px;
+            max-width: 420px;
             margin: 0 auto;
             background: linear-gradient(135deg, rgba(47, 135, 182, 0.08) 0%, rgba(239, 115, 54, 0.08) 100%);
             border-radius: 20px;
@@ -836,32 +895,41 @@
         /* Responsive Design */
         @media (max-width: 991px) {
             .hero-section {
-                padding: 100px 0 60px;
+                padding: 60px 0 36px;
             }
 
             .trust-indicators {
-                gap: 32px;
+                gap: 28px;
             }
 
             .hero-visual {
-                margin-top: 60px;
+                margin-top: 34px;
             }
         }
 
         @media (max-width: 767px) {
+            /* slightly smaller base font on mobile for compactness */
+            body { font-size: 14px; }
+
             .hero-section {
-                padding: 85px 0 45px;
+                padding: 60px 0 30px;
                 min-height: auto;
             }
 
             .navbar {
-                padding: 0.7rem 0;
+                padding: 0.6rem 0;
             }
 
             .logo-upload-wrapper img {
-                max-width: 130px;
-                max-height: 42px;
+                max-width: 120px;
+                max-height: 40px;
             }
+
+            /* scale headings down for mobile */
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.45rem; }
+            h3 { font-size: 1.05rem; }
+        }
 
             .hero-badge {
                 font-size: 0.75rem;
@@ -947,77 +1015,64 @@
         }
 
         @media (max-width: 575px) {
+            /* compact base on small phones */
+            body { font-size: 13px; }
+
             .hero-section {
-                padding: 75px 0 35px;
+                padding: 50px 0 28px;
             }
 
             .logo-upload-wrapper img {
-                max-width: 110px;
-                max-height: 36px;
+                max-width: 100px;
+                max-height: 34px;
             }
 
             .hero-badge {
-                font-size: 0.7rem;
-                padding: 5px 12px;
-            }
-
-            .trust-item {
-                width: 100%;
-            }
-
-            .trust-indicators {
-                gap: 18px;
-            }
-
-            /* Prevent trust labels from breaking on small screens */
-            .trust-text p {
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                font-size: 0.72rem;
-            }
-
-            .trust-text h4 {
-                font-size: 1rem;
+                font-size: 0.68rem;
+                padding: 5px 10px;
             }
 
             .main-hero-graphic {
-                max-width: 350px;
+                max-width: 320px;
             }
 
             .center-content {
-                padding: 20px 16px;
-                max-width: 120px;
+                padding: 18px 12px;
+                max-width: 110px;
             }
 
             .center-content i {
-                font-size: 2rem;
+                font-size: 1.9rem;
                 margin-bottom: 6px;
             }
 
             .center-content h3 {
-                font-size: 0.9rem;
+                font-size: 0.95rem;
                 margin-bottom: 3px;
             }
 
             .center-content p {
-                font-size: 0.65rem;
+                font-size: 0.64rem;
             }
 
             .service-icon {
-                width: 62px;
-                height: 62px;
+                width: 58px;
+                height: 58px;
                 z-index: 14;
-                /* topmost on very small screens */
             }
 
             .service-icon i {
-                font-size: 1.4rem;
+                font-size: 1.35rem;
             }
 
             .service-icon span {
-                font-size: 0.57rem;
+                font-size: 0.55rem;
             }
+
+            /* scale headings for very small screens */
+            h1 { font-size: 1.45rem; }
+            h2 { font-size: 1.1rem; }
+            h3 { font-size: 1rem; }
 
             @keyframes orbit {
                 from {
@@ -1034,14 +1089,14 @@
 
         /* Services Section */
         .services-section {
-            padding: 60px 0;
+            padding: 40px 0;
             background: var(--light-grey);
             position: relative;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
         }
 
         .section-subtitle {
@@ -1055,7 +1110,7 @@
 
         .section-title {
             font-family: 'Poppins', sans-serif;
-            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-size: var(--h2);
             font-weight: 700;
             color: var(--dark-navy);
             margin-bottom: 12px;
@@ -1079,9 +1134,9 @@
 
         .service-card {
             background: var(--white);
-            border-radius: 16px;
-            padding: 28px 24px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+            padding: 20px 18px;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid rgba(0, 0, 0, 0.06);
             position: relative;
             overflow: hidden;
@@ -1105,9 +1160,9 @@
         }
 
         .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-            border-color: rgba(47, 135, 182, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+            border-color: rgba(47, 135, 182, 0.12);
         }
 
         .service-icon-wrapper {
@@ -1170,11 +1225,11 @@
         }
 
         .service-card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
+            font-size: var(--h3);
+            font-weight: 600;
             color: var(--dark-navy);
-            margin-bottom: 10px;
-            line-height: 1.3;
+            margin-bottom: 8px;
+            line-height: 1.25;
         }
 
         .service-card p {
@@ -1191,8 +1246,8 @@
         }
 
         .service-features li {
-            font-size: 0.8rem;
-            color: var(--text-light);
+            font-size: 0.9rem;
+            color: var(--text-medium);
             padding: 6px 0;
             display: flex;
             align-items: center;
@@ -1306,7 +1361,7 @@
         .clients-header {
             text-align: center;
             max-width: 800px;
-            margin: 0 auto 64px;
+            margin: 0 auto 40px;
             position: relative;
             z-index: 2;
         }
@@ -1350,9 +1405,9 @@
 
         .clients-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 28px;
-            max-width: 1100px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            max-width: 960px; /* compact center column */
             margin: 0 auto;
             justify-items: center;
             align-items: center;
@@ -1392,8 +1447,8 @@
         }
 
         .client-logo-wrapper:hover {
-            transform: translateY(-8px) scale(1.03);
-            box-shadow: 0 16px 40px rgba(47, 135, 182, 0.15);
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 10px 24px rgba(47, 135, 182, 0.12);
         }
 
         .client-logo-wrapper:hover::before {
@@ -1438,7 +1493,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 64px;
+            gap: 36px;
             max-width: 800px;
             margin: 0 auto;
             position: relative;
@@ -1451,7 +1506,7 @@
 
         .stat-number {
             font-family: 'Poppins', sans-serif;
-            font-size: 2.75rem;
+            font-size: 2.25rem;
             font-weight: 700;
             color: var(--dark-navy);
             line-height: 1;
@@ -1506,15 +1561,7 @@
                 font-size: 1.2rem;
             }
 
-            .trust-elements {
-                gap: 32px;
-                flex-wrap: wrap;
-                margin-bottom: 48px;
-            }
 
-            .trust-statement {
-                font-size: 0.9rem;
-            }
 
             .clients-stats {
                 gap: 48px;
@@ -1584,24 +1631,11 @@
                 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
             }
 
-            .trust-elements {
-                flex-direction: column;
-                gap: 20px;
-                padding: 24px 20px;
-                margin-bottom: 40px;
-            }
 
-            .trust-statement {
-                font-size: 0.85rem;
-            }
-
-            .trust-statement i {
-                font-size: 1.1rem;
-            }
 
             .clients-stats {
-                flex-direction: column;
-                gap: 32px;
+                
+                gap: 15px;
             }
 
             .stat-divider {
@@ -2033,42 +2067,42 @@
 
             <div class="clients-logos-container">
                 <div class="clients-grid">
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
                     </div>
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
                     </div>
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
                     </div>
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
                     </div>
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
                     </div>
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
                     </div>
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
                     </div>
-                    <div class="client-logo-wrapper" draggable="true">
+                    <div class="client-logo-wrapper" >
                         <div class="client-logo">
                             <img src="assets/images/logo.png" alt="Client Logo">
                         </div>
@@ -2141,151 +2175,7 @@
                 }
             });
         });
-
-        // Client Logo Drag and Drop Functionality
-        let draggedElement = null;
-        let draggedIndex = null;
-
-        const clientLogos = document.querySelectorAll('.client-logo-wrapper');
-
-        clientLogos.forEach((logo, index) => {
-            // Drag start
-            logo.addEventListener('dragstart', (e) => {
-                draggedElement = logo;
-                draggedIndex = index;
-                logo.classList.add('dragging');
-                e.dataTransfer.effectAllowed = 'move';
-                e.dataTransfer.setData('text/html', logo.innerHTML);
-            });
-
-            // Drag end
-            logo.addEventListener('dragend', (e) => {
-                logo.classList.remove('dragging');
-                clientLogos.forEach(item => item.classList.remove('drag-over'));
-            });
-
-            // Drag over
-            logo.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                e.dataTransfer.dropEffect = 'move';
-                
-                if (logo !== draggedElement) {
-                    logo.classList.add('drag-over');
-                }
-            });
-
-            // Drag enter
-            logo.addEventListener('dragenter', (e) => {
-                e.preventDefault();
-                if (logo !== draggedElement) {
-                    logo.classList.add('drag-over');
-                }
-            });
-
-            // Drag leave
-            logo.addEventListener('dragleave', (e) => {
-                logo.classList.remove('drag-over');
-            });
-
-            // Drop
-            logo.addEventListener('drop', (e) => {
-                e.preventDefault();
-                logo.classList.remove('drag-over');
-
-                if (logo !== draggedElement) {
-                    const parent = logo.parentNode;
-                    const allLogos = Array.from(parent.children);
-                    const draggedPos = allLogos.indexOf(draggedElement);
-                    const droppedPos = allLogos.indexOf(logo);
-
-                    if (draggedPos < droppedPos) {
-                        parent.insertBefore(draggedElement, logo.nextSibling);
-                    } else {
-                        parent.insertBefore(draggedElement, logo);
-                    }
-                }
-            });
-        });
-
-        // Touch support for mobile drag and drop
-        let touchDraggedElement = null;
-        let clone = null;
-        let touchStartPos = { x: 0, y: 0 };
-
-        clientLogos.forEach((logo) => {
-            logo.addEventListener('touchstart', (e) => {
-                touchDraggedElement = logo;
-                const touch = e.touches[0];
-                touchStartPos = {
-                    x: touch.clientX,
-                    y: touch.clientY
-                };
-
-                // Create visual clone for dragging
-                clone = logo.cloneNode(true);
-                clone.style.position = 'fixed';
-                clone.style.zIndex = '9999';
-                clone.style.opacity = '0.8';
-                clone.style.pointerEvents = 'none';
-                clone.style.width = logo.offsetWidth + 'px';
-                clone.style.left = (touch.clientX - logo.offsetWidth / 2) + 'px';
-                clone.style.top = (touch.clientY - logo.offsetHeight / 2) + 'px';
-                document.body.appendChild(clone);
-
-                logo.style.opacity = '0.3';
-            }, { passive: true });
-
-            logo.addEventListener('touchmove', (e) => {
-                if (!clone) return;
-                
-                const touch = e.touches[0];
-                clone.style.left = (touch.clientX - clone.offsetWidth / 2) + 'px';
-                clone.style.top = (touch.clientY - clone.offsetHeight / 2) + 'px';
-
-                // Find element under touch
-                const elementBelow = document.elementFromPoint(touch.clientX, touch.clientY);
-                const dropTarget = elementBelow?.closest('.client-logo-wrapper');
-
-                // Remove all drag-over classes
-                clientLogos.forEach(item => item.classList.remove('drag-over'));
-
-                // Add drag-over to target
-                if (dropTarget && dropTarget !== touchDraggedElement) {
-                    dropTarget.classList.add('drag-over');
-                }
-            }, { passive: true });
-
-            logo.addEventListener('touchend', (e) => {
-                if (!clone) return;
-
-                const touch = e.changedTouches[0];
-                const elementBelow = document.elementFromPoint(touch.clientX, touch.clientY);
-                const dropTarget = elementBelow?.closest('.client-logo-wrapper');
-
-                if (dropTarget && dropTarget !== touchDraggedElement) {
-                    const parent = dropTarget.parentNode;
-                    const allLogos = Array.from(parent.children);
-                    const draggedPos = allLogos.indexOf(touchDraggedElement);
-                    const droppedPos = allLogos.indexOf(dropTarget);
-
-                    if (draggedPos < droppedPos) {
-                        parent.insertBefore(touchDraggedElement, dropTarget.nextSibling);
-                    } else {
-                        parent.insertBefore(touchDraggedElement, dropTarget);
-                    }
-                }
-
-                // Cleanup
-                if (clone && clone.parentNode) {
-                    clone.parentNode.removeChild(clone);
-                }
-                clone = null;
-                touchDraggedElement.style.opacity = '';
-                clientLogos.forEach(item => item.classList.remove('drag-over'));
-                touchDraggedElement = null;
-            }, { passive: true });
-        });
-    </script>
+  </script>
 </body>
 
 </html>
