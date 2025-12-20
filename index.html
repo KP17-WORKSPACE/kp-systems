@@ -179,6 +179,7 @@
 
         /* Desktop: Show dropdown on hover and keep visible while hovering the menu */
         @media (min-width: 992px) {
+
             .nav-item.dropdown:hover .dropdown-menu,
             .nav-item.dropdown .dropdown-menu:hover {
                 display: block;
@@ -209,12 +210,16 @@
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.18s ease;
-            z-index: 1060; /* ensure above other content */
+            z-index: 1060;
+            /* ensure above other content */
             position: absolute;
-            top: 100%; /* align directly under the toggle to remove any gap */
+            top: 100%;
+            /* align directly under the toggle to remove any gap */
             left: 0;
-            transform: translateY(-6px); /* slight upward offset when hidden to make appearing smooth */
-            pointer-events: none; /* prevent accidental hover while hidden */
+            transform: translateY(-6px);
+            /* slight upward offset when hidden to make appearing smooth */
+            pointer-events: none;
+            /* prevent accidental hover while hidden */
         }
 
         .dropdown-menu.show {
@@ -309,6 +314,7 @@
 
         /* Mobile Responsive */
         @media (max-width: 991px) {
+
             /* Reduce navbar vertical padding for compact mobile header */
             .navbar .container {
                 padding-top: 0.45rem;
@@ -432,7 +438,7 @@
 
         /* Hero Section */
         .hero-section {
-            min-height: 100vh;
+
             display: flex;
             align-items: center;
             position: relative;
@@ -720,6 +726,8 @@
 
         .service-icon {
             position: absolute;
+            top: 50%;
+            left: 50%;
             width: 75px;
             height: 75px;
             background: var(--white);
@@ -731,17 +739,20 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
             gap: 5px;
             border: 1px solid rgba(0, 0, 0, 0.05);
+            transform: translate(-50%, -50%) rotate(0deg) translateX(160px) rotate(0deg);
+            transform-origin: center center;
             animation: orbit 25s infinite linear;
-            z-index: 5;
+            z-index: 12;
+            /* above center card to remain visible on small screens */
         }
 
         @keyframes orbit {
             from {
-                transform: rotate(0deg) translateX(160px) rotate(0deg);
+                transform: translate(-50%, -50%) rotate(0deg) translateX(160px) rotate(0deg);
             }
 
             to {
-                transform: rotate(360deg) translateX(160px) rotate(-360deg);
+                transform: translate(-50%, -50%) rotate(360deg) translateX(160px) rotate(-360deg);
             }
         }
 
@@ -758,10 +769,6 @@
         }
 
         .service-icon:nth-child(1) {
-            top: 50%;
-            left: 50%;
-            margin-left: -37.5px;
-            margin-top: -37.5px;
             animation-delay: 0s;
         }
 
@@ -770,10 +777,6 @@
         }
 
         .service-icon:nth-child(2) {
-            top: 50%;
-            left: 50%;
-            margin-left: -37.5px;
-            margin-top: -37.5px;
             animation-delay: -6.25s;
         }
 
@@ -782,10 +785,6 @@
         }
 
         .service-icon:nth-child(3) {
-            top: 50%;
-            left: 50%;
-            margin-left: -37.5px;
-            margin-top: -37.5px;
             animation-delay: -12.5s;
         }
 
@@ -794,10 +793,6 @@
         }
 
         .service-icon:nth-child(4) {
-            top: 50%;
-            left: 50%;
-            margin-left: -37.5px;
-            margin-top: -37.5px;
             animation-delay: -18.75s;
         }
 
@@ -806,10 +801,6 @@
         }
 
         .service-icon:nth-child(5) {
-            top: 50%;
-            left: 50%;
-            margin-left: -37.5px;
-            margin-top: -37.5px;
             animation-delay: -3.125s;
         }
 
@@ -818,15 +809,28 @@
         }
 
         .service-icon:nth-child(6) {
-            top: 50%;
-            left: 50%;
-            margin-left: -37.5px;
-            margin-top: -37.5px;
             animation-delay: -9.375s;
         }
 
         .service-icon:nth-child(6) i {
             color: #9C27B0;
+        }
+
+        /* Added icons: 7 - Medical, 8 - Billing Software */
+        .service-icon:nth-child(7) {
+            animation-delay: -15.625s;
+        }
+
+        .service-icon:nth-child(7) i {
+            color: #D32F2F;
+        }
+
+        .service-icon:nth-child(8) {
+            animation-delay: -21.875s;
+        }
+
+        .service-icon:nth-child(8) i {
+            color: #FFB300;
         }
 
         /* Responsive Design */
@@ -919,6 +923,8 @@
             .service-icon {
                 width: 68px;
                 height: 68px;
+                z-index: 12;
+                /* ensure visible above center */
             }
 
             .service-icon i {
@@ -931,11 +937,11 @@
 
             @keyframes orbit {
                 from {
-                    transform: rotate(0deg) translateX(145px) rotate(0deg);
+                    transform: translate(-50%, -50%) rotate(0deg) translateX(145px) rotate(0deg);
                 }
 
                 to {
-                    transform: rotate(360deg) translateX(145px) rotate(-360deg);
+                    transform: translate(-50%, -50%) rotate(360deg) translateX(145px) rotate(-360deg);
                 }
             }
         }
@@ -1001,6 +1007,8 @@
             .service-icon {
                 width: 62px;
                 height: 62px;
+                z-index: 14;
+                /* topmost on very small screens */
             }
 
             .service-icon i {
@@ -1013,17 +1021,15 @@
 
             @keyframes orbit {
                 from {
-                    transform: rotate(0deg) translateX(115px) rotate(0deg);
+                    transform: translate(-50%, -50%) rotate(0deg) translateX(120px) rotate(0deg);
                 }
 
                 to {
-                    transform: rotate(360deg) translateX(115px) rotate(-360deg);
+                    transform: translate(-50%, -50%) rotate(360deg) translateX(120px) rotate(-360deg);
                 }
             }
 
-            .service-icon:nth-child(n+5) {
-                display: none;
-            }
+            /* show all icons on small screens; removed the rule that hid icons */
         }
 
         /* Services Section */
@@ -1151,6 +1157,16 @@
         .service-card:nth-child(6) .service-icon-wrapper {
             background: rgba(156, 39, 176, 0.1);
             color: #9C27B0;
+        }
+
+        .service-card:nth-child(7) .service-icon-wrapper {
+            background: rgba(211, 47, 47, 0.08);
+            color: #D32F2F;
+        }
+
+        .service-card:nth-child(8) .service-icon-wrapper {
+            background: rgba(255, 179, 0, 0.08);
+            color: #FFB300;
         }
 
         .service-card h3 {
@@ -1342,9 +1358,9 @@
                         <a class="nav-link" href="#products">Products</a>
                     </li>
 
-                   
 
-                   
+
+
 
                     <li class="nav-item">
                         <button class="btn btn-contact" onclick="window.location.href='#contact'">
@@ -1456,6 +1472,16 @@
                                         <span>Analytics</span>
                                     </div>
 
+                                    <!-- New services -->
+                                    <div class="service-icon">
+                                        <i class="fas fa-heartbeat"></i>
+                                        <span>Medical</span>
+                                    </div>
+                                    <div class="service-icon">
+                                        <i class="fas fa-file-invoice-dollar"></i>
+                                        <span>Billing<br>Software</span>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -1509,7 +1535,7 @@
                     <div class="service-icon-wrapper">
                         <i class="fas fa-users-cog"></i>
                     </div>
-                    <h3>HRMS Platforms</h3>
+                    <h3>HR Platforms</h3>
                     <p>Automate HR processes and empower your workforce with modern human resource management</p>
                     <ul class="service-features">
                         <li><i class="fas fa-check-circle"></i> Employee management</li>
@@ -1556,9 +1582,38 @@
                         <li><i class="fas fa-check-circle"></i> Custom dashboards</li>
                     </ul>
                 </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Medical Systems</h3>
+                    <p>Modern healthcare platforms for patient records, scheduling and secure data handling.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Electronic Health Records (EHR)</li>
+                        <li><i class="fas fa-check-circle"></i> Appointment & Telehealth</li>
+                        <li><i class="fas fa-check-circle"></i> HIPAA-compliant security</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Billing Software</h3>
+                    <p>Automated invoicing, payments and reconciliation with flexible billing models.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Invoicing & payment gateway integration</li>
+                        <li><i class="fas fa-check-circle"></i> Subscription & recurring billing</li>
+                        <li><i class="fas fa-check-circle"></i> Reporting & reconciliation</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
+
+
+    
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
