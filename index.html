@@ -52,44 +52,382 @@
         /* Navbar Styles */
         .navbar {
             background: var(--white);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
-            padding: 1rem 0;
-            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            z-index: 1030;
         }
 
         .navbar.scrolled {
-            padding: 0.5rem 0;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+            border-bottom-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.85rem;
+            padding-bottom: 0.85rem;
+            transition: padding 0.3s ease;
+        }
+
+        .navbar.scrolled .container {
+            padding-top: 0.6rem;
+            padding-bottom: 0.6rem;
         }
 
         .navbar-brand {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             font-weight: 700;
             color: var(--dark-navy) !important;
-            transition: transform 0.3s ease;
+            transition: opacity 0.3s ease;
+            padding: 0;
+            margin-right: 48px;
         }
 
         .navbar-brand:hover {
-            transform: translateY(-2px);
+            opacity: 0.85;
         }
 
         .logo-upload-wrapper {
             display: flex;
             align-items: center;
-            margin-right: 12px;
         }
 
         .logo-upload-wrapper img {
-            max-width: 180px;
-            max-height: 55px;
+            max-width: 160px;
+            max-height: 48px;
             width: auto;
             height: auto;
             object-fit: contain;
-            transition: transform 0.3s ease;
+            transition: opacity 0.3s ease;
         }
 
         .logo-upload-wrapper img:hover {
-            transform: scale(1.02);
+            opacity: 0.85;
+        }
+
+        /* Navigation Links */
+        .navbar-nav {
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.6rem 1rem !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 6px;
+            position: relative;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue) !important;
+            background: rgba(47, 135, 182, 0.06);
+        }
+
+        .nav-link.active {
+            color: var(--primary-blue) !important;
+            font-weight: 600;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+        }
+
+        /* Dropdown Styles */
+        /* Hide old pseudo-element caret (in case FA version mismatch) */
+        .dropdown-toggle::after {
+            display: none;
+        }
+
+        /* Explicit caret icon inside dropdown toggle (reliable across FA versions) */
+        .dropdown-caret {
+            font-size: 0.75rem;
+            margin-left: 0.4rem;
+            transition: transform 0.3s ease, color 0.2s ease;
+            vertical-align: middle;
+            color: var(--text-light);
+        }
+
+        .nav-item.dropdown:hover .dropdown-caret {
+            color: var(--primary-blue);
+        }
+
+        /* Desktop: Show dropdown on hover and keep visible while hovering the menu */
+        @media (min-width: 992px) {
+            .nav-item.dropdown:hover .dropdown-menu,
+            .nav-item.dropdown .dropdown-menu:hover {
+                display: block;
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .nav-item.dropdown:hover .dropdown-caret,
+            .nav-item.dropdown .dropdown-toggle[aria-expanded="true"] .dropdown-caret {
+                transform: rotate(180deg);
+            }
+        }
+
+        /* When Bootstrap opens the dropdown (aria-expanded="true") rotate the caret */
+        .dropdown-toggle[aria-expanded="true"] .dropdown-caret {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            padding: 0.75rem 0;
+            min-width: 240px;
+            animation: dropdownFadeIn 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.18s ease;
+            z-index: 1060; /* ensure above other content */
+            position: absolute;
+            top: 100%; /* align directly under the toggle to remove any gap */
+            left: 0;
+            transform: translateY(-6px); /* slight upward offset when hidden to make appearing smooth */
+            pointer-events: none; /* prevent accidental hover while hidden */
+        }
+
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        @keyframes dropdownFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-item {
+            color: var(--text-dark);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.6rem 1.25rem;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(47, 135, 182, 0.06);
+            color: var(--primary-blue);
+            border-left-color: var(--primary-blue);
+            padding-left: 1.4rem;
+        }
+
+        .dropdown-item i {
+            margin-right: 10px;
+            width: 18px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            transition: color 0.2s ease;
+        }
+
+        .dropdown-item:hover i {
+            color: var(--primary-blue);
+        }
+
+        /* CTA Button in Navbar */
+        .navbar .btn-contact {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.55rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: none;
+            margin-left: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar .btn-contact:hover {
+            background: var(--dark-navy);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(47, 135, 182, 0.3);
+        }
+
+        /* Mobile Menu Toggle */
+        .navbar-toggler {
+            border: none;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler:hover {
+            background: rgba(47, 135, 182, 0.08);
+        }
+
+        .navbar-toggler-icon {
+            width: 24px;
+            height: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            /* Reduce navbar vertical padding for compact mobile header */
+            .navbar .container {
+                padding-top: 0.45rem;
+                padding-bottom: 0.45rem;
+            }
+
+            .navbar-brand {
+                margin-right: 0;
+                font-size: 1.15rem;
+            }
+
+            .navbar-collapse {
+                margin-top: 0.5rem;
+                padding: 0.5rem 0;
+                border-top: 1px solid rgba(0, 0, 0, 0.04);
+            }
+
+            .navbar-nav {
+                gap: 0;
+                width: 100%;
+            }
+
+            .nav-item {
+                width: 100%;
+            }
+
+            /* Make each nav-link a flex row so label and caret align nicely */
+            .nav-link {
+                padding: 0.5rem 0.5rem !important;
+                border-radius: 0;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 0.92rem;
+            }
+
+            .nav-link::after {
+                display: none;
+            }
+
+            .nav-link .dropdown-caret {
+                margin-left: 0.6rem;
+                line-height: 1;
+                font-size: 0.78rem;
+            }
+
+            .dropdown-menu {
+                border: none;
+                box-shadow: none;
+                padding: 0.4rem 0;
+                margin-top: 0;
+                background: rgba(47, 135, 182, 0.03);
+                border-radius: 0;
+                position: static !important;
+                transform: none !important;
+                width: 100%;
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+
+            .dropdown-item {
+                padding: 0.5rem 0.75rem;
+                white-space: normal;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .navbar .btn-contact {
+                margin-left: 0;
+                margin-top: 0.75rem;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+                padding: 0.55rem;
+                font-size: 0.95rem;
+            }
+
+            /* Smaller toggler to reduce header height */
+            .navbar-toggler {
+                padding: 0.25rem 0.4rem;
+            }
+
+            .navbar-toggler-icon {
+                width: 18px;
+                height: 14px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .logo-upload-wrapper img {
+                max-width: 110px;
+                max-height: 36px;
+            }
+
+            .navbar .container {
+                padding-top: 0.35rem;
+                padding-bottom: 0.35rem;
+            }
+
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .nav-link {
+                padding: 0.45rem 0.5rem !important;
+                font-size: 0.88rem;
+            }
+
+            .dropdown-caret {
+                font-size: 0.72rem;
+                margin-left: 0.6rem;
+            }
+
+            .navbar-toggler-icon {
+                width: 16px;
+                height: 12px;
+            }
         }
 
         /* Hero Section */
@@ -110,7 +448,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: 
+            background:
                 radial-gradient(circle at 20% 50%, rgba(47, 135, 182, 0.05) 0%, transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(239, 115, 54, 0.05) 0%, transparent 50%);
             pointer-events: none;
@@ -249,7 +587,7 @@
         .trust-indicators {
             display: flex;
             gap: 32px;
-           
+
             align-items: center;
             animation: fadeIn 0.6s ease-out 0.4s both;
         }
@@ -268,7 +606,8 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            min-width: 0; /* helps with text-overflow */
+            min-width: 0;
+            /* helps with text-overflow */
         }
 
         .trust-icon {
@@ -400,6 +739,7 @@
             from {
                 transform: rotate(0deg) translateX(160px) rotate(0deg);
             }
+
             to {
                 transform: rotate(360deg) translateX(160px) rotate(-360deg);
             }
@@ -425,7 +765,9 @@
             animation-delay: 0s;
         }
 
-        .service-icon:nth-child(1) i { color: var(--primary-blue); }
+        .service-icon:nth-child(1) i {
+            color: var(--primary-blue);
+        }
 
         .service-icon:nth-child(2) {
             top: 50%;
@@ -435,7 +777,9 @@
             animation-delay: -6.25s;
         }
 
-        .service-icon:nth-child(2) i { color: var(--primary-orange); }
+        .service-icon:nth-child(2) i {
+            color: var(--primary-orange);
+        }
 
         .service-icon:nth-child(3) {
             top: 50%;
@@ -445,7 +789,9 @@
             animation-delay: -12.5s;
         }
 
-        .service-icon:nth-child(3) i { color: var(--accent-red); }
+        .service-icon:nth-child(3) i {
+            color: var(--accent-red);
+        }
 
         .service-icon:nth-child(4) {
             top: 50%;
@@ -455,7 +801,9 @@
             animation-delay: -18.75s;
         }
 
-        .service-icon:nth-child(4) i { color: var(--dark-navy); }
+        .service-icon:nth-child(4) i {
+            color: var(--dark-navy);
+        }
 
         .service-icon:nth-child(5) {
             top: 50%;
@@ -465,7 +813,9 @@
             animation-delay: -3.125s;
         }
 
-        .service-icon:nth-child(5) i { color: #4CAF50; }
+        .service-icon:nth-child(5) i {
+            color: #4CAF50;
+        }
 
         .service-icon:nth-child(6) {
             top: 50%;
@@ -475,7 +825,9 @@
             animation-delay: -9.375s;
         }
 
-        .service-icon:nth-child(6) i { color: #9C27B0; }
+        .service-icon:nth-child(6) i {
+            color: #9C27B0;
+        }
 
         /* Responsive Design */
         @media (max-width: 991px) {
@@ -524,7 +876,7 @@
                 margin-bottom: 32px;
             }
 
-           .trust-indicators {
+            .trust-indicators {
                 gap: 24px;
                 margin-top: 6px;
             }
@@ -581,6 +933,7 @@
                 from {
                     transform: rotate(0deg) translateX(145px) rotate(0deg);
                 }
+
                 to {
                     transform: rotate(360deg) translateX(145px) rotate(-360deg);
                 }
@@ -662,6 +1015,7 @@
                 from {
                     transform: rotate(0deg) translateX(115px) rotate(0deg);
                 }
+
                 to {
                     transform: rotate(360deg) translateX(115px) rotate(-360deg);
                 }
@@ -909,19 +1263,101 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#">
+            <a class="navbar-brand d-flex align-items-center" href="#home">
                 <div class="logo-upload-wrapper">
-                   <img src="assets/images/logo.png" alt="">
+                    <img src="assets/images/logo.png" alt="KP Systems">
                 </div>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Services <i class="fas fa-angle-down dropdown-caret"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#web-dev"><i class="fas fa-code"></i> Web Development</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#mobile-dev"><i class="fas fa-mobile-alt"></i> Mobile
+                                    Development</a></li>
+                            <li><a class="dropdown-item" href="#cloud"><i class="fas fa-cloud"></i> Cloud Solutions</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#ai"><i class="fas fa-brain"></i> AI & Machine
+                                    Learning</a></li>
+                            <li><a class="dropdown-item" href="#security"><i class="fas fa-shield-alt"></i>
+                                    Cybersecurity</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Solutions <i class="fas fa-angle-down dropdown-caret"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#enterprise"><i class="fas fa-building"></i> Enterprise
+                                    Solutions</a></li>
+                            <li><a class="dropdown-item" href="#government"><i class="fas fa-landmark"></i>
+                                    Government</a></li>
+                            <li><a class="dropdown-item" href="#startup"><i class="fas fa-rocket"></i> Startups</a></li>
+                            <li><a class="dropdown-item" href="#digital"><i class="fas fa-digital-tachograph"></i>
+                                    Digital Transformation</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Industries <i class="fas fa-angle-down dropdown-caret"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#it"><i class="fas fa-laptop-code"></i> IT Services</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#finance"><i class="fas fa-chart-line"></i> Finance &
+                                    Banking</a></li>
+                            <li><a class="dropdown-item" href="#healthcare"><i class="fas fa-heartbeat"></i>
+                                    Healthcare</a></li>
+                            <li><a class="dropdown-item" href="#manufacturing"><i class="fas fa-industry"></i>
+                                    Manufacturing</a></li>
+                            <li><a class="dropdown-item" href="#retail"><i class="fas fa-shopping-cart"></i> Retail &
+                                    E-commerce</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+
+                   
+
+                   
+
+                    <li class="nav-item">
+                        <button class="btn btn-contact" onclick="window.location.href='#contact'">
+                            <i class="fas fa-envelope me-1"></i> Contact Us
+                        </button>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero-section">
+    <section class="hero-section" id="home">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
@@ -1019,7 +1455,7 @@
                                         <i class="fas fa-chart-bar"></i>
                                         <span>Analytics</span>
                                     </div>
-                                    
+
                                 </div>
                             </div>
                         </div>
@@ -1036,7 +1472,8 @@
                 <div class="section-subtitle">What We Offer</div>
                 <h2 class="section-title">Comprehensive IT Solutions for Your Business</h2>
                 <p class="section-description">
-                    We provide end-to-end technology solutions designed to transform your business operations and drive growth
+                    We provide end-to-end technology solutions designed to transform your business operations and drive
+                    growth
                 </p>
             </div>
 
@@ -1046,7 +1483,8 @@
                         <i class="fas fa-shopping-cart"></i>
                     </div>
                     <h3>E-Commerce Solutions</h3>
-                    <p>Build powerful online stores with seamless shopping experiences and secure payment integration</p>
+                    <p>Build powerful online stores with seamless shopping experiences and secure payment integration
+                    </p>
                     <ul class="service-features">
                         <li><i class="fas fa-check-circle"></i> Custom storefront design</li>
                         <li><i class="fas fa-check-circle"></i> Payment gateway integration</li>
@@ -1130,7 +1568,7 @@
     <!-- Custom JavaScript -->
     <script>
         // Logo Upload Functionality
-      
+
 
         // Navbar Scroll Effect
         window.addEventListener('scroll', function () {
