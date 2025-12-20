@@ -1272,6 +1272,414 @@
                 padding: 22px 18px;
             }
         }
+
+        /* Clients Section Styles */
+        .clients-section {
+            background: linear-gradient(180deg, var(--white) 0%, var(--light-grey) 100%);
+            padding: 90px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clients-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-grey) 20%, var(--border-grey) 80%, transparent);
+        }
+
+        .clients-section::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(47, 135, 182, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .clients-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 64px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .clients-header .section-subtitle {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+            padding: 6px 18px;
+            background: linear-gradient(135deg, rgba(47, 135, 182, 0.1), rgba(239, 115, 54, 0.08));
+            border-radius: 20px;
+            border: 1px solid rgba(47, 135, 182, 0.15);
+        }
+
+        .clients-header .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .clients-header .section-description {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .clients-logos-container {
+            margin-bottom: 56px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+            justify-items: center;
+            align-items: center;
+            grid-auto-rows: 84px; /* ensure equal height cards for good alignment */
+        }
+
+        .client-logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 24px;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: move;
+            user-select: none;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            min-height: 72px; /* consistent height for grid alignment */
+            height: 100%;
+        }
+
+        .client-logo-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(47, 135, 182, 0.15), rgba(239, 115, 54, 0.15));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .client-logo-wrapper:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(47, 135, 182, 0.15);
+        }
+
+        .client-logo-wrapper:hover::before {
+            opacity: 1;
+        }
+
+        .client-logo-wrapper.dragging {
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+
+        .client-logo-wrapper.drag-over {
+            border-color: var(--primary-blue);
+            background: rgba(47, 135, 182, 0.03);
+        }
+
+        .client-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+         
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .client-logo img {
+            max-width: 100%;
+            height: auto;
+            max-height: 60px;
+            object-fit: contain;
+        }
+
+        .client-logo-wrapper:hover .client-logo {
+            filter: grayscale(0%) opacity(1);
+            transform: scale(1.05);
+        }
+
+        /* Trust elements removed as per request */
+
+        .clients-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 64px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            line-height: 1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 60px;
+            background: var(--border-grey);
+        }
+
+        /* Clients Section Responsive */
+        @media (max-width: 991px) {
+            .clients-section {
+                padding: 70px 0 60px;
+            }
+
+            .clients-header {
+                margin-bottom: 48px;
+            }
+
+            .clients-header .section-title {
+                font-size: 2rem;
+            }
+
+            .clients-header .section-description {
+                font-size: 1rem;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+
+            .client-logo-wrapper {
+                padding: 24px 20px;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .trust-elements {
+                gap: 32px;
+                flex-wrap: wrap;
+                margin-bottom: 48px;
+            }
+
+            .trust-statement {
+                font-size: 0.9rem;
+            }
+
+            .clients-stats {
+                gap: 48px;
+            }
+
+            .stat-number {
+                font-size: 2.25rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            .stat-divider {
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .clients-section {
+                padding: 60px 0 50px;
+            }
+
+            .clients-header {
+                margin-bottom: 40px;
+            }
+
+            .clients-header .section-subtitle {
+                font-size: 0.7rem;
+                padding: 5px 14px;
+            }
+
+            .clients-header .section-title {
+                font-size: 1.75rem;
+                margin-bottom: 16px;
+            }
+
+            .clients-header .section-description {
+                font-size: 0.95rem;
+            }
+
+            .clients-logos-container {
+                margin-bottom: 40px;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                grid-auto-rows: 72px;
+                justify-items: center;
+                align-items: center;
+            }
+
+            .client-logo-wrapper {
+                padding: 18px 12px;
+                min-height: 72px;
+                height: 100%;
+            }
+
+            .client-logo img {
+                max-height: 45px;
+            }
+
+            /* Disable large hover scale on touch devices to prevent layout shift */
+            .client-logo-wrapper:hover {
+                transform: none;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            }
+
+            .trust-elements {
+                flex-direction: column;
+                gap: 20px;
+                padding: 24px 20px;
+                margin-bottom: 40px;
+            }
+
+            .trust-statement {
+                font-size: 0.85rem;
+            }
+
+            .trust-statement i {
+                font-size: 1.1rem;
+            }
+
+            .clients-stats {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .stat-divider {
+                display: none;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .clients-section {
+                padding: 50px 0 45px;
+            }
+
+            .clients-header {
+                margin-bottom: 36px;
+            }
+
+            .clients-header .section-title {
+                font-size: 1.5rem;
+            }
+
+            .clients-header .section-description {
+                font-size: 0.9rem;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                grid-auto-rows: 64px;
+            }
+
+            .client-logo-wrapper {
+                padding: 16px 10px;
+                min-height: 64px;
+                height: 100%;
+            }
+
+            .client-logo img {
+                max-height: 38px;
+            }
+
+            .client-logo-wrapper:hover {
+                transform: none;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            }
+
+            .stat-number {
+                font-size: 1.85rem;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Very small phones: fallback to 2 columns for better spacing */
+        @media (max-width: 360px) {
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                grid-auto-rows: 64px;
+            }
+
+            .client-logo img {
+                max-height: 34px;
+            }
+
+            .clients-header .section-title {
+                font-size: 1.35rem;
+            }
+        }
     </style>
 </head>
 
@@ -1612,6 +2020,82 @@
         </div>
     </section>
 
+    <!-- Clients / Trusted By Section -->
+    <section class="clients-section">
+        <div class="container">
+            <div class="clients-header">
+                <div class="section-subtitle">Our Clients</div>
+                <h2 class="section-title">Trusted by Leading Organizations</h2>
+                <p class="section-description">
+                    We partner with startups, enterprises, and government organizations worldwide to deliver innovative technology solutions
+                </p>
+            </div>
+
+            <div class="clients-logos-container">
+                <div class="clients-grid">
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                    <div class="client-logo-wrapper" draggable="true">
+                        <div class="client-logo">
+                            <img src="assets/images/logo.png" alt="Client Logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust elements removed -->
+
+            <div class="clients-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Clients</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Enterprise Projects</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Years of Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     
 
@@ -1656,6 +2140,150 @@
                     });
                 }
             });
+        });
+
+        // Client Logo Drag and Drop Functionality
+        let draggedElement = null;
+        let draggedIndex = null;
+
+        const clientLogos = document.querySelectorAll('.client-logo-wrapper');
+
+        clientLogos.forEach((logo, index) => {
+            // Drag start
+            logo.addEventListener('dragstart', (e) => {
+                draggedElement = logo;
+                draggedIndex = index;
+                logo.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/html', logo.innerHTML);
+            });
+
+            // Drag end
+            logo.addEventListener('dragend', (e) => {
+                logo.classList.remove('dragging');
+                clientLogos.forEach(item => item.classList.remove('drag-over'));
+            });
+
+            // Drag over
+            logo.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                
+                if (logo !== draggedElement) {
+                    logo.classList.add('drag-over');
+                }
+            });
+
+            // Drag enter
+            logo.addEventListener('dragenter', (e) => {
+                e.preventDefault();
+                if (logo !== draggedElement) {
+                    logo.classList.add('drag-over');
+                }
+            });
+
+            // Drag leave
+            logo.addEventListener('dragleave', (e) => {
+                logo.classList.remove('drag-over');
+            });
+
+            // Drop
+            logo.addEventListener('drop', (e) => {
+                e.preventDefault();
+                logo.classList.remove('drag-over');
+
+                if (logo !== draggedElement) {
+                    const parent = logo.parentNode;
+                    const allLogos = Array.from(parent.children);
+                    const draggedPos = allLogos.indexOf(draggedElement);
+                    const droppedPos = allLogos.indexOf(logo);
+
+                    if (draggedPos < droppedPos) {
+                        parent.insertBefore(draggedElement, logo.nextSibling);
+                    } else {
+                        parent.insertBefore(draggedElement, logo);
+                    }
+                }
+            });
+        });
+
+        // Touch support for mobile drag and drop
+        let touchDraggedElement = null;
+        let clone = null;
+        let touchStartPos = { x: 0, y: 0 };
+
+        clientLogos.forEach((logo) => {
+            logo.addEventListener('touchstart', (e) => {
+                touchDraggedElement = logo;
+                const touch = e.touches[0];
+                touchStartPos = {
+                    x: touch.clientX,
+                    y: touch.clientY
+                };
+
+                // Create visual clone for dragging
+                clone = logo.cloneNode(true);
+                clone.style.position = 'fixed';
+                clone.style.zIndex = '9999';
+                clone.style.opacity = '0.8';
+                clone.style.pointerEvents = 'none';
+                clone.style.width = logo.offsetWidth + 'px';
+                clone.style.left = (touch.clientX - logo.offsetWidth / 2) + 'px';
+                clone.style.top = (touch.clientY - logo.offsetHeight / 2) + 'px';
+                document.body.appendChild(clone);
+
+                logo.style.opacity = '0.3';
+            }, { passive: true });
+
+            logo.addEventListener('touchmove', (e) => {
+                if (!clone) return;
+                
+                const touch = e.touches[0];
+                clone.style.left = (touch.clientX - clone.offsetWidth / 2) + 'px';
+                clone.style.top = (touch.clientY - clone.offsetHeight / 2) + 'px';
+
+                // Find element under touch
+                const elementBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                const dropTarget = elementBelow?.closest('.client-logo-wrapper');
+
+                // Remove all drag-over classes
+                clientLogos.forEach(item => item.classList.remove('drag-over'));
+
+                // Add drag-over to target
+                if (dropTarget && dropTarget !== touchDraggedElement) {
+                    dropTarget.classList.add('drag-over');
+                }
+            }, { passive: true });
+
+            logo.addEventListener('touchend', (e) => {
+                if (!clone) return;
+
+                const touch = e.changedTouches[0];
+                const elementBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                const dropTarget = elementBelow?.closest('.client-logo-wrapper');
+
+                if (dropTarget && dropTarget !== touchDraggedElement) {
+                    const parent = dropTarget.parentNode;
+                    const allLogos = Array.from(parent.children);
+                    const draggedPos = allLogos.indexOf(touchDraggedElement);
+                    const droppedPos = allLogos.indexOf(dropTarget);
+
+                    if (draggedPos < droppedPos) {
+                        parent.insertBefore(touchDraggedElement, dropTarget.nextSibling);
+                    } else {
+                        parent.insertBefore(touchDraggedElement, dropTarget);
+                    }
+                }
+
+                // Cleanup
+                if (clone && clone.parentNode) {
+                    clone.parentNode.removeChild(clone);
+                }
+                clone = null;
+                touchDraggedElement.style.opacity = '';
+                clientLogos.forEach(item => item.classList.remove('drag-over'));
+                touchDraggedElement = null;
+            }, { passive: true });
         });
     </script>
 </body>
