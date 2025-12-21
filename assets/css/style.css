@@ -2286,6 +2286,72 @@
             margin-bottom: 8px;
         }
 
+        /* Themed alerts used for form feedback */
+        .theme-alert {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 14px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(19, 35, 47, 0.06);
+            border-left: 6px solid var(--primary-blue);
+            background: linear-gradient(180deg, rgba(47,135,182,0.03), rgba(255,255,255,0));
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .theme-alert .alert-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+            margin-top: 2px;
+            color: var(--primary-blue);
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .theme-alert .alert-body {
+            flex: 1 1 auto;
+        }
+
+        .theme-alert .alert-title {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+            color: var(--dark-navy);
+        }
+
+        .theme-alert .alert-message {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        .theme-alert-success {
+            border-left-color: var(--primary-blue);
+        }
+
+        .theme-alert-danger {
+            border-left-color: var(--accent-red);
+        }
+
+        .theme-alert-warning {
+            border-left-color: #f0ad4e;
+        }
+
+        /* Small screens: more compact */
+        @media (max-width: 575px) {
+            .theme-alert {
+                padding: 10px 12px;
+                gap: 8px;
+                font-size: 0.9rem;
+                border-radius: 8px;
+            }
+
+            .theme-alert .alert-icon {
+                font-size: 1.05rem;
+                min-width: 24px;
+            }
+        }
+
         .form-group label span {
             color: var(--primary-orange);
         }

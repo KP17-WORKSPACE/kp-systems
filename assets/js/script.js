@@ -66,13 +66,37 @@ function isPermissionError(err) {
     return msg.includes('permission_denied') || msg.includes('permission-denied') || msg.includes('permission denied');
 }
 
+// Themed alert generator
+function createThemeAlert(type = 'success', title = '', html = '', options = {}) {
+    const iconMap = {
+        success: 'fa-check-circle',
+        danger: 'fa-exclamation-triangle',
+        warning: 'fa-exclamation-circle',
+        info: 'fa-info-circle'
+    };
+    const cls = `theme-alert theme-alert-${type}`;
+    const icon = iconMap[type] || iconMap.info;
+    const dismiss = options.dismiss === false ? '' : `<button type="button" class="btn-close ms-3" data-bs-dismiss="alert" aria-label="Close"></button>`;
+
+    return `
+        <div class="${cls}" role="alert">
+            <div class="alert-icon"><i class="fas ${icon}" aria-hidden="true"></i></div>
+            <div class="alert-body">
+                ${title ? `<span class="alert-title">${title}</span>` : ''}
+                <div class="alert-message">${html}</div>
+            </div>
+            ${dismiss}
+        </div>
+    `;
+}
+
 function firebaseErrorAlertHtml(title, bodyHtml) {
-    return `<div class="alert alert-danger alert-dismissible fade show" role="alert"><strong>${title}</strong><div>${bodyHtml}</div><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`;
+    return createThemeAlert('danger', title, bodyHtml);
 }
 
 function ensureAuthAndNotify(container) {
     if (firebaseAuthReady) return true;
-    container.innerHTML = '<div class="alert alert-warning">Firebase authentication not ready. Attempting anonymous sign-in — please try again in a moment. If the problem persists, enable <strong>Anonymous</strong> sign-in in Firebase Console and add your dev domain (e.g., <code>127.0.0.1</code>) to Authorized domains.</div>';
+    container.innerHTML = createThemeAlert('warning', 'Authentication pending', 'Firebase authentication not ready. Attempting anonymous sign-in — please try again in a moment. If the problem persists, enable <strong>Anonymous</strong> sign-in in Firebase Console and add your dev domain (e.g., <code>127.0.0.1</code>) to Authorized domains.');
     trySignInAnonymous();
     return false;
 }
@@ -123,8 +147,8 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 await saveToDB('requirements', payload);
 
-                // show success alert
-                alertContainer.innerHTML = '<div class="alert alert-success alert-dismissible fade show" role="alert">Your requirement has been received. We will contact you soon.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+                // show success alert (themed)
+                alertContainer.innerHTML = createThemeAlert('success', 'Thank you!', 'Your requirement has been received. We will contact you soon.');
 
                 // hide modal after brief delay
                 setTimeout(() => {
@@ -143,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (isPermissionError(err)) {
                     alertContainer.innerHTML = firebaseErrorAlertHtml('Submission blocked by Firebase security rules.', 'Please enable <code>Anonymous</code> sign-in in Firebase Console (Authentication → Sign-in method), add your development domain (e.g., <code>127.0.0.1</code>) under Authorized domains, and update your Realtime Database rules to allow writes for authenticated users (for testing use <code>true</code> or safer: <code>"auth != null"</code> for writes).');
                 } else {
-                    alertContainer.innerHTML = '<div class="alert alert-danger alert-dismissible fade show" role="alert">There was an error submitting your request. Please try again later.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+                    alertContainer.innerHTML = createThemeAlert('danger', 'Submission error', 'There was an error submitting your request. Please try again later.');
                 }
                 console.error('save requirement error', err);
             } finally {
@@ -200,14 +224,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 await saveToDB('contacts', payload);
-                contactAlert.innerHTML = '<div class="alert alert-success alert-dismissible fade show" role="alert">Thank you for contacting us — we will reply shortly.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+                contactAlert.innerHTML = createThemeAlert('success', 'Thank you!', 'Thank you for contacting us — we will reply shortly.');
+                // Auto-dismiss success message after 4s
+                setTimeout(() => { if (contactAlert) contactAlert.innerHTML = ''; }, 4000);
                 contactForm.reset();
                 contactForm.classList.remove('was-validated');
             } catch (err) {
                 if (isPermissionError(err)) {
                     contactAlert.innerHTML = firebaseErrorAlertHtml('Message blocked by Firebase security rules.', 'Please enable <code>Anonymous</code> sign-in in Firebase Console (Authentication → Sign-in method), add your development domain (e.g., <code>127.0.0.1</code>) under Authorized domains, and update your Realtime Database rules to allow writes for authenticated users (for testing use <code>true</code> or safer: <code>"auth != null"</code> for writes).');
                 } else {
-                    contactAlert.innerHTML = '<div class="alert alert-danger alert-dismissible fade show" role="alert">There was an error sending your message. Please try again later.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+                    contactAlert.innerHTML = createThemeAlert('danger', 'Send error', 'There was an error sending your message. Please try again later.');
                 }
                 console.error('contact save error', err);
             } finally {
