@@ -901,30 +901,7 @@
 
 
 
-        const contactForm = document.getElementById('contactForm');
-        if (contactForm) {
-            contactForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-
-                // Get form data
-                const formData = {
-                    name: document.getElementById('name').value,
-                    email: document.getElementById('email').value,
-                    phone: document.getElementById('phone').value,
-                    subject: document.getElementById('subject').value,
-                    message: document.getElementById('message').value
-                };
-
-
-                console.log('Form submitted:', formData);
-
-
-                alert('Thank you for your message! We will get back to you within 24 hours.');
-
-
-                contactForm.reset();
-            });
-        }
+        // Contact form submission is handled by `assets/js/script.js` (Firebase save + UI feedback). Removed inline handler to avoid interfering with module-based submission.
 
 
     </script>
