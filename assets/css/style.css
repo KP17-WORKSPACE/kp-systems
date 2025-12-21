@@ -50,6 +50,7 @@
                 --section-pad-md: 60px;
                 --section-pad-sm: 20px;
             }
+           
         }
 
         /* Mobile (<= 575px) - compact and readable */
@@ -2203,7 +2204,7 @@
         }
 
         .contact-text p {
-            font-size: 1rem;
+          
             color: var(--white);
             margin-bottom: 0;
             font-weight: 500;
